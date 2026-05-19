@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-paper-50 text-ink-700 font-sans;
+    font-size: 15px;
+    line-height: 1.55;
+    font-feature-settings: 'ss01' on, 'cv11' on;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display text-ink-950;
+    font-optical-sizing: auto;
+    font-feature-settings: 'liga' on, 'kern' on;
+  }
+
+  ::selection {
+    background: #E4F1FB;
+    color: #0B0F14;
+  }
+
+  /* Subtle scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: #E8E6DE;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #A6ADB6; background-clip: padding-box; border: 2px solid transparent; }
+}
+
+@layer components {
+  .card {
+    @apply bg-paper-100 rounded-xl border border-line shadow-soft;
+  }
+
+  .input-base {
+    @apply w-full bg-paper-50 border border-line rounded-lg px-3 py-2 text-ink-950
+           placeholder:text-ink-300
+           focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent-100
+           transition-colors;
+  }
+
+  .field-label {
+    @apply text-xs font-medium uppercase tracking-wider text-ink-500 mb-1.5 block;
+  }
+
+  .hairline {
+    @apply border-line;
+  }
+
+  .display-tight {
+    font-feature-settings: 'ss01' on;
+    letter-spacing: -0.015em;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+
+  .grid-page {
+    @apply max-w-[1200px] mx-auto px-6 lg:px-10;
+  }
+
+  .ring-focus {
+    @apply focus:outline-none focus:ring-4 focus:ring-accent-100 focus:border-accent;
+  }
+}
+
+/* Markdown preview */
+.prose-mini h1 { @apply font-display text-2xl text-ink-950 mt-6 mb-3; }
+.prose-mini h2 { @apply font-display text-xl text-ink-950 mt-5 mb-2; }
+.prose-mini h3 { @apply font-display text-lg text-ink-950 mt-4 mb-2; }
+.prose-mini p { @apply text-ink-700 mb-3 leading-relaxed; }
+.prose-mini ul { @apply list-disc pl-5 mb-3; }
+.prose-mini ol { @apply list-decimal pl-5 mb-3; }
+.prose-mini li { @apply mb-1; }
+.prose-mini a { @apply text-accent-600 underline underline-offset-2; }
+.prose-mini code { @apply bg-paper-200 px-1.5 py-0.5 rounded text-[0.9em]; }
+.prose-mini pre { @apply bg-ink-950 text-paper-50 p-3 rounded-lg overflow-x-auto text-[13px] mb-3; }
+.prose-mini blockquote { @apply border-l-2 border-line pl-3 text-ink-500 italic; }
+.prose-mini table { @apply w-full border-collapse my-3; }
+.prose-mini th, .prose-mini td { @apply border border-line px-2 py-1 text-sm text-left; }
